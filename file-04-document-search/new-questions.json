@@ -1,0 +1,40 @@
+[
+  {
+    "q": "How long is the paid break?",
+    "file": "staff-handbook.pdf",
+    "page": 1
+  },
+  {
+    "q": "Can I carry unused days into next year?",
+    "file": "staff-handbook.pdf",
+    "page": 2
+  },
+  {
+    "q": "What is the service team's phone extension?",
+    "file": "oven-manual.pdf",
+    "page": 3
+  },
+  {
+    "q": "When does the food bank driver come?",
+    "file": "opening-checklist.txt",
+    "page": null
+  },
+  {
+    "q": "What label do nut boxes need?",
+    "file": "allergen-rules.docx",
+    "page": null
+  },
+  {
+    "q": "How warm is the oven when it is ready?",
+    "file": "oven-manual.pdf",
+    "page": 1
+  },
+  {
+    "q": "Who repairs the coffee machine?",
+    "file": null
+  },
+  {
+    "q": "What is the wifi name?",
+    "file": null
+  }
+]

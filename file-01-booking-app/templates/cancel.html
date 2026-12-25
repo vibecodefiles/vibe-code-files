@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block main %}<div class="card"><h1>Cancel this booking?</h1><p>{{ day.strftime('%A, %d %B') }} at {{ b.time }} for {{ b.name }}</p><form method="post"><button class="go">Yes, cancel it</button></form></div>{% endblock %}

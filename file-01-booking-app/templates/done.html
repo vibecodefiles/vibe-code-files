@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block main %}<div class="card"><h1>You are booked, {{ name }}</h1><p>{{ day.strftime('%A, %d %B') }} at {{ time }}</p><p>Need to change your plans? Use your private link to cancel:<br><a href="{{ url_for('cancel', code=code) }}">{{ url_for('cancel', code=code, _external=True) }}</a></p></div>{% endblock %}

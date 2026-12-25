@@ -1,0 +1,18 @@
+[
+  {"q": "How many days of annual leave do I get?", "file": "staff-handbook.pdf", "page": 2},
+  {"q": "When are salaries paid?", "file": "staff-handbook.pdf", "page": 4},
+  {"q": "Who approves expense claims?", "file": "staff-handbook.pdf", "page": 4},
+  {"q": "Do I need a doctor's note?", "file": "staff-handbook.pdf", "page": 3},
+  {"q": "What does error E7 mean?", "file": "oven-manual.pdf", "page": 3},
+  {"q": "How often should I brush the stone deck?", "file": "oven-manual.pdf", "page": 2},
+  {"q": "What are the blue knives for?", "file": "allergen-rules.docx", "page": null},
+  {"q": "What temperature should the fridge be?", "file": "opening-checklist.txt", "page": null},
+  {"q": "How do I turn off the alarm?", "file": "opening-checklist.txt", "page": null},
+  {"q": "How much vacation do I get?", "file": "staff-handbook.pdf", "page": 2},
+  {"q": "Can I use bleach on the oven door?", "file": "oven-manual.pdf", "page": 2},
+  {"q": "What time does the shop open?", "file": "staff-handbook.pdf", "page": 1},
+  {"q": "What is the parking fee for staff?", "file": null},
+  {"q": "What is the password for the office computer?", "file": null},
+  {"q": "How do I book a holiday hotel?", "file": null},
+  {"q": "Can I bring my dog to work?", "file": null}
+]

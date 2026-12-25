@@ -1,0 +1,11 @@
+{
+  "models": {
+    "writer": [
+      {"url": "https://provider-one.example/v1", "model": "model-a", "key_env": "PROVIDER_ONE_KEY", "input_price": 1.0, "output_price": 4.0},
+      {"url": "https://provider-two.example/v1", "model": "model-b", "key_env": "PROVIDER_TWO_KEY", "input_price": 0.5, "output_price": 2.0}
+    ]
+  },
+  "apps": {
+    "website": {"key_env": "WEBSITE_APP_KEY", "models": ["writer"], "daily_limit": 2.00}
+  }
+}

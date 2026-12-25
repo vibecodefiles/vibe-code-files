@@ -1,0 +1,29 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..ba204ca 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -137,7 +137,8 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
+     except (TypeError, ValueError):
+         return str(value)
+     gender = "male" if gender == "male" else "female"
+-    digit = 0 if value % 100 in (11, 12, 13) else value % 10
++    size = abs(value)
++    digit = 0 if size % 100 in (11, 12, 13) else size % 10
+     return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
+ 
+ 
+diff --git a/tests/test_number.py b/tests/test_number.py
+index 5fb12fa..fd0b264 100644
+--- a/tests/test_number.py
++++ b/tests/test_number.py
+@@ -25,6 +25,10 @@ from humanize import number
+         ("102", "102nd"),
+         ("103", "103rd"),
+         ("111", "111th"),
++        (-1, "-1st"),
++        (-9, "-9th"),
++        (-11, "-11th"),
++        (-22, "-22nd"),
+         ("something else", "something else"),
+         (None, "None"),
+         (math.nan, "NaN"),
