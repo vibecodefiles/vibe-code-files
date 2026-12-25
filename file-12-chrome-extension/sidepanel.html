@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page Helper</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <h1>Page Helper</h1>
+  <button id="summarize">Summarize this page</button>
+  <form id="ask">
+    <input id="question" placeholder="Ask about this page" aria-label="Ask about this page">
+    <button type="submit">Ask</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="answer" aria-live="polite"></div>
+  <button id="copy" hidden>Copy answer</button>
+  <details id="settings">
+    <summary>Settings</summary>
+    <label for="key">Your API key</label>
+    <input id="key" type="password" autocomplete="off">
+    <button id="save">Save key</button>
+  </details>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

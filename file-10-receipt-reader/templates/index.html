@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Reader</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f5f2; color: #26241f; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+  h1 { margin: 0 0 4px; font-size: 27px; }
+  p { margin: 0 0 16px; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px; border: 1px solid #d8d4ca; border-radius: 10px; background: #fff; }
+  input { flex: 1 1 260px; font: inherit; }
+  button { padding: 10px 18px; border: 0; border-radius: 8px; background: #1f4e79; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .note { margin: 18px 0; padding: 12px 16px; border-radius: 8px; }
+  .good { background: #e2f0e4; } .check { background: #fdeecb; } .error { background: #fbe1de; }
+  .note ul { margin: 4px 0 0; padding-left: 20px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8d4ca; }
+  th, td { padding: 9px 14px; border-bottom: 1px solid #ebe8e1; text-align: left; font-weight: 400; }
+  td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  thead th, .total * { font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Receipt Reader</h1>
+  <p>Upload a photo of a receipt to read the store, items, and total.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Receipt photo" required>
+    <button>Read receipt</button>
+  </form>
+  {% if error %}<p class="note error" role="alert">{{ error }}</p>{% endif %}
+  {% if receipt %}
+    {% if problems %}
+      <div class="note check" role="status"><strong>Please check this receipt.</strong>
+        <ul>{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul></div>
+    {% else %}
+      <p class="note good" role="status"><strong>The items and tax match the total.</strong></p>
+    {% endif %}
+    <p><strong>{{ receipt.store or "Store not found" }}</strong><br>{{ receipt.date or "Date not found" }}</p>
+    <table>
+      <thead><tr><th>Item</th><th>{{ receipt.currency or "Amount" }}</th></tr></thead>
+      <tbody>
+        {% for item in receipt.items %}<tr><td>{{ item.name }}</td><td>{{ "%.2f"|format(item.amount) if item.amount is not none else "?" }}</td></tr>{% endfor %}
+        <tr><td>Tax</td><td>{{ "%.2f"|format(receipt.tax) if receipt.tax is not none else "?" }}</td></tr>
+        <tr class="total"><td>Total</td><td>{{ "%.2f"|format(receipt.total) if receipt.total is not none else "?" }}</td></tr>
+      </tbody>
+    </table>
+  {% endif %}
+</main>
+</body>
+</html>

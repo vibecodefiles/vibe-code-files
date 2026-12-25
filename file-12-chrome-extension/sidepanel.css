@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 18px; font: 15px/1.55 system-ui, sans-serif; color: #1f2937; background: #fff; }
+h1 { margin: 0 0 14px; font-size: 20px; }
+button { padding: 10px 14px; border: 0; border-radius: 8px; background: #0f766e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+#summarize { width: 100%; }
+#ask { display: flex; gap: 8px; margin-top: 10px; }
+input { width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid #9ca3af; border-radius: 8px; font: inherit; }
+#status { min-height: 22px; margin: 12px 0 6px; color: #4b5563; font-size: 13px; }
+#status.error { color: #b91c1c; }
+#answer { white-space: pre-wrap; }
+#answer:not(:empty) { padding: 14px; border-radius: 10px; background: #f0fdfa; }
+#copy { margin-top: 10px; background: #e5e7eb; color: #1f2937; }
+details { margin-top: 22px; padding-top: 12px; border-top: 1px solid #e5e7eb; }
+summary { cursor: pointer; font-weight: 600; }
+label { display: block; margin: 10px 0 4px; font-size: 13px; }
+#save { margin-top: 8px; }
+[hidden] { display: none; }

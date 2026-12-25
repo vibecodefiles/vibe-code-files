@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Helper</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6f8; color: #1f2933; font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 36px 20px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { margin: 0 0 18px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; }
+  textarea { width: 100%; padding: 12px; border: 1px solid #9aa5b1; border-radius: 8px; font: inherit; resize: vertical; }
+  button { margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 8px; background: #2f6f3e; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  #status { min-height: 26px; margin: 12px 0; }
+  #status.error { color: #b42318; }
+  #result { padding: 20px 22px; border: 1px solid #d3dae1; border-radius: 10px; background: #fff; }
+  .tags { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tags span { padding: 3px 11px; border-radius: 6px; background: #e3efe6; font-size: 14px; font-weight: 600; }
+  .tags .High { background: #fbe3e0; color: #8f1d13; }
+  h2 { margin: 16px 0 4px; font-size: 16px; }
+  #result p { margin: 0; white-space: pre-wrap; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ticket Helper</h1>
+  <p>Paste a customer message to get a summary and a draft reply.</p>
+  <form id="form">
+    <label for="message">Customer message</label>
+    <textarea id="message" rows="6" maxlength="5000" required></textarea>
+    <button id="send">Analyze message</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <div class="tags"><span id="category"></span><span id="urgency"></span></div>
+    <h2>Summary</h2><p id="summary"></p>
+    <h2>Draft reply (check it before you send it)</h2><p id="reply"></p>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  $('form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    $('send').disabled = true;
+    $('result').hidden = true;
+    $('status').className = '';
+    $('status').textContent = 'Reading the message...';
+    try {
+      const res = await fetch('/api/tickets/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: $('message').value }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || 'Something went wrong. Please try again.');
+      $('category').textContent = data.category;
+      $('urgency').textContent = data.urgency + ' urgency';
+      $('urgency').className = data.urgency;
+      $('summary').textContent = data.summary;
+      $('reply').textContent = data.suggestedReply;
+      $('status').textContent = '';
+      $('result').hidden = false;
+    } catch (err) {
+      $('status').className = 'error';
+      $('status').textContent = err.message;
+    } finally {
+      $('send').disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

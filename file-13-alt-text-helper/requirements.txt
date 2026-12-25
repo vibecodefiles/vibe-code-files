@@ -1,0 +1,4 @@
+beautifulsoup4>=4.12
+pillow>=12
+requests>=2.32
+pytest>=9

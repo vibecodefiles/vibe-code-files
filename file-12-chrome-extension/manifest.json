@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Page Helper",
+  "version": "1.0.0",
+  "description": "Summarize the page you are reading in Chrome's side panel.",
+  "permissions": ["sidePanel", "activeTab", "scripting", "storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Open Page Helper" },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+}
